@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  convex:
+    image: convexdev/local
+    container_name: convex-local
+    ports:
+      - "3210:3210"
+    networks:
+      - mcp-net
+
+  inspector:
+    image: mcpjam/mcp-inspector:latest
+    container_name: mcp-inspector
+    environment:
+      CONVEX_HTTP_URL: "http://convex:3210"
+    ports:
+      - "3001:3001"
+    depends_on:
+      - convex
+    networks:
+      - mcp-net
+
+networks:
+  mcp-net:
+    driver: bridge
